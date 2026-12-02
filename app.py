@@ -15,7 +15,7 @@ def home():
 @app.route("/about")
 def about():
     return jsonify({
-        "application": "Flask Python Application",
+        "application": "Flask Python Applications",
         "language": "Python",
         "framework": "Flask"
     })
