@@ -3,19 +3,12 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/USERNAME/REPOSITORY.git'
-            }
-        }
-
         stage('Install Dependencies') {
             steps {
                 sh '''
-                    python3 -m venv venv
-                    . venv/bin/activate
-                    pip install -r requirements.txt
+                    python3 -m venv .venv
+                    .venv/bin/python -m pip install --upgrade pip
+                    .venv/bin/python -m pip install -r requirements.txt
                 '''
             }
         }
@@ -23,8 +16,7 @@ pipeline {
         stage('Run Tests') {
             steps {
                 sh '''
-                    . venv/bin/activate
-                    pytest test_app.py
+                    .venv/bin/python -m pytest
                 '''
             }
         }
@@ -32,17 +24,15 @@ pipeline {
         stage('Build Verification') {
             steps {
                 sh '''
-                    . venv/bin/activate
-                    python -m py_compile app.py
+                    .venv/bin/python -m compileall -q .
                 '''
             }
         }
-
     }
 
     post {
         success {
-            echo 'Flask application pipeline completed successfully!'
+            echo 'Pipeline completed successfully!'
         }
 
         failure {
